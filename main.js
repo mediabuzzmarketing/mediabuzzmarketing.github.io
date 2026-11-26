@@ -1,0 +1,7 @@
+(function(){
+  const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav-links');
+  if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));}
+  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+  const form=document.getElementById('contact-form');const status=document.getElementById('form-status');
+  if(form){form.addEventListener('submit',async e=>{e.preventDefault();const cfg=window.MEDIABUZZ_CONFIG||{};if(!window.supabase||!cfg.supabaseUrl||cfg.supabaseUrl.includes('YOUR-PROJECT')){status.textContent='The enquiry form is designed, but the database has not been connected yet. Please configure Supabase to receive submissions.';return;}const client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);const data=Object.fromEntries(new FormData(form).entries());status.textContent='Sending…';const {error}=await client.from('leads').insert([{name:data.name,email:data.email,company:data.company,service:data.service,message:data.message}]);if(error){status.textContent='We could not send your enquiry. Please try again later.';console.error(error);return;}form.reset();status.textContent='Thanks. Your enquiry has been received.';});}
+})();
