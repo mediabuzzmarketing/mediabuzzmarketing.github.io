@@ -1,1 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Insight | MediaBuzz Marketing</title><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MediaBuzz<span class="brand-dot">.</span><small>MARKETING</small></span></a><nav class="nav-links"><a href="blog.html">← All insights</a><a class="nav-cta" href="index.html#contact">Let's Talk</a></nav></header><main class="section-wrap"><article class="page-hero" id="article"><p class="eyebrow">MEDIA BUZZ / INSIGHT</p><h1>Loading article…</h1><p> </p></article></main><footer class="site-footer"><div class="footer-bottom"><span>© MediaBuzz Marketing</span><a href="blog.html">All insights</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/post.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insight | MediaBuzz Marketing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">M</span>
+      <span>MediaBuzz<span class="brand-dot">.</span><small>MARKETING</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="blog.html">← All insights</a>
+      <a class="nav-cta" href="index.html#contact">Let's Talk</a>
+    </nav>
+  </header>
+
+  <main class="section-wrap">
+    <article class="page-hero" id="article">
+      <p class="eyebrow">MEDIA BUZZ / INSIGHT</p>
+      <div id="article-content">
+        <h1>Loading article…</h1>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© MediaBuzz Marketing</span>
+      <a href="blog.html">All insights</a>
+    </div>
+  </footer>
+
+  <script>
+    const articles = {
+      "b2b-website": {
+        category: "FOUNDATION",
+        title: "What should a B2B website do beyond looking professional?",
+        content: `
+          <p>A professional-looking website is only the starting point.
+          A B2B website should help potential buyers understand what you offer,
+          evaluate your credibility and take the next step.</p>
+
+          <h2>1. Explain what your business does</h2>
+          <p>Your website should quickly communicate what you manufacture or
+          provide, who your customers are and what problems you solve.</p>
+
+          <h2>2. Build buyer confidence</h2>
+          <p>Show relevant experience, product information, certifications,
+          capabilities and genuine customer results where available.</p>
+
+          <h2>3. Make the next step clear</h2>
+          <p>Give buyers an easy way to request a quotation, discuss a project
+          or contact your team.</p>
+
+          <h2>4. Help buyers make decisions</h2>
+          <p>Useful product details, specifications and answers to common
+          questions can help buyers evaluate your business before contacting you.</p>
+
+          <p>Your website should do more than look professional.
+          It should make it easier for the right buyer to choose your business.</p>
+        `
+      },
+
+      "b2b-seo": {
+        category: "SEO",
+        title: "Are your buyers finding you before they find your competitors?",
+        content: `
+          <p>When a potential buyer searches for a product or supplier,
+          your business needs to be visible where that search happens.</p>
+
+          <h2>1. Understand what buyers search for</h2>
+          <p>Think about the products, specifications, applications and
+          problems your customers search for before contacting a supplier.</p>
+
+          <h2>2. Create useful pages</h2>
+          <p>Build clear pages for your products, services and applications.
+          Each page should answer the questions a potential buyer is likely to ask.</p>
+
+          <h2>3. Make your website easy to understand</h2>
+          <p>Use descriptive headings, clear navigation and relevant information
+          so visitors and search engines can understand your business.</p>
+
+          <h2>4. Measure the right outcomes</h2>
+          <p>Track relevant search traffic, enquiries and the quality of leads
+          generated through organic search.</p>
+
+          <p>SEO is not simply about adding keywords.
+          It is about helping the right buyers find useful information
+          about your business.</p>
+        `
+      },
+
+      "lead-quality": {
+        category: "LEAD GENERATION",
+        title: "Why more enquiries do not always mean better leads",
+        content: `
+          <p>A higher number of enquiries does not automatically mean
+          your business is generating more sales opportunities.</p>
+
+          <h2>1. Understand which enquiries matter</h2>
+          <p>Identify the types of customers your business can serve well.
+          Consider their requirements, budget, location and buying intent.</p>
+
+          <h2>2. Improve your enquiry process</h2>
+          <p>Ask relevant questions in your enquiry form so your sales team
+          can understand the potential customer's needs.</p>
+
+          <h2>3. Follow up with the right information</h2>
+          <p>Respond to enquiries with useful information related to the
+          customer's requirements instead of sending the same message to everyone.</p>
+
+          <h2>4. Measure lead quality</h2>
+          <p>Track how many enquiries become qualified opportunities,
+          quotations and actual customers.</p>
+
+          <p>The goal is not simply to generate more enquiries.
+          It is to generate enquiries that your business can convert into customers.</p>
+        `
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const articleId = params.get("article");
+    const article = articles[articleId];
+    const container = document.getElementById("article-content");
+
+    if (article) {
+      document.title = article.title + " | MediaBuzz Marketing";
+
+      container.innerHTML = `
+        <span class="tag">${article.category}</span>
+        <h1>${article.title}</h1>
+        ${article.content}
+        <p><a href="index.html#contact">Discuss your marketing goals ↗</a></p>
+      `;
+    } else {
+      container.innerHTML = `
+        <h1>Article not found</h1>
+        <p>This article may have been moved or the link is incorrect.</p>
+        <a href="blog.html">← Return to Insights</a>
+      `;
+    }
+  </script>
+</body>
+</html>
